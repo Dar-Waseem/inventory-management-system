@@ -20,6 +20,7 @@ services:
       # Add your deployed React URL here later, comma-separated.
       - key: CORS_ALLOWED_ORIGINS
         value: http://localhost:5173
-      # Change to "false" in Render after you've registered your account.
+      # Closed after the first account was created. Set to "true", push,
+      # register, then set back to "false" to add another user.
       - key: ALLOW_REGISTRATION
-        value: "true"
+        value: "false"
