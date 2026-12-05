@@ -58,7 +58,7 @@ Without a valid token, protected endpoints return `401`. When the token expires,
 | 🔒 | POST | `/products` | Create a product (optionally with starting stock) |
 | 🔒 | GET | `/products` | List products. `?q=` searches name and SKU, `?category_id=`, `?page=`, `?limit=` |
 | 🔒 | GET | `/products/{id}` | Get one product |
-| 🔒 | PUT | `/products/{id}` | Update name, SKU, price, min stock, category or supplier. Fields left out stay unchanged |
+| 🔒 | PUT | `/products/{id}` | Update name, SKU, price, min stock, category or supplier. Fields left out stay unchanged. Send `"category_id": 0` or `"supplier_id": 0` to remove it |
 | 🔒 | DELETE | `/products/{id}` | Delete a product (its history is kept) |
 | 🔒 | POST | `/stock/in` | Add stock (purchase arrived) |
 | 🔒 | POST | `/stock/out` | Remove stock (sale) |

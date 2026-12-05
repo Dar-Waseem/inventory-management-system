@@ -129,8 +129,8 @@ func (h ProductHandler) Create(w http.ResponseWriter, r *http.Request) {
 		Price:      *req.Price,
 		Stock:      req.Stock,
 		MinStock:   req.MinStock,
-		CategoryID: req.CategoryID,
-		SupplierID: req.SupplierID,
+		CategoryID: nilIfZero(req.CategoryID),
+		SupplierID: nilIfZero(req.SupplierID),
 	}
 	if err := inventory.CreateProduct(h.DB, &product, actor(r)); err != nil {
 		writeProductSaveError(w, err, product.SKU)
@@ -180,11 +180,12 @@ func (h ProductHandler) Update(w http.ResponseWriter, r *http.Request) {
 	if req.MinStock != nil {
 		product.MinStock = *req.MinStock
 	}
+	// 0 means "remove": {"category_id": 0} takes the product out of its category.
 	if req.CategoryID != nil {
-		product.CategoryID = req.CategoryID
+		product.CategoryID = nilIfZero(req.CategoryID)
 	}
 	if req.SupplierID != nil {
-		product.SupplierID = req.SupplierID
+		product.SupplierID = nilIfZero(req.SupplierID)
 	}
 	if msg := validateProduct(product.Name, product.SKU, product.Price, product.MinStock); msg != "" {
 		writeError(w, http.StatusBadRequest, msg)
@@ -286,6 +287,14 @@ func missingReference(err error) string {
 		}
 	}
 	return "category_id or supplier_id does not match an existing record"
+}
+
+// nilIfZero treats an ID of 0 as "no category" or "no supplier".
+func nilIfZero(id *uint) *uint {
+	if id == nil || *id == 0 {
+		return nil
+	}
+	return id
 }
 
 // likeEscaper stops % and _ in a search term from acting as wildcards.
