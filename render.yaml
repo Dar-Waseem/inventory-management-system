@@ -1,0 +1,25 @@
+# Render Blueprint: Render reads this file to create the web service with
+# all its settings. In Render: New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: inventory-api
+    runtime: go
+    plan: free
+    region: singapore
+    buildCommand: go build -o app .
+    startCommand: ./app
+    healthCheckPath: /health
+    envVars:
+      # Render asks you for this when you create the Blueprint:
+      # paste the Neon connection string.
+      - key: DATABASE_URL
+        sync: false
+      # Render generates a long random secret for you.
+      - key: JWT_SECRET
+        generateValue: true
+      # Add your deployed React URL here later, comma-separated.
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:5173
+      # Change to "false" in Render after you've registered your account.
+      - key: ALLOW_REGISTRATION
+        value: "true"

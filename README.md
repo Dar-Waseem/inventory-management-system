@@ -210,7 +210,9 @@ Keeping the token in `localStorage` is the simplest approach and fine for learni
 
 **1. Database on [Neon](https://neon.tech).** Create a project and copy its connection string (`postgres://...neon.tech/neondb?sslmode=require`).
 
-**2. API on [Render](https://render.com).** New → Web Service → connect this GitHub repo, then:
+**2. API on [Render](https://render.com).** The quickest way is the Blueprint in [render.yaml](render.yaml): New → **Blueprint** → pick this repo → paste the Neon connection string as `DATABASE_URL` → Apply. Render creates the service and generates `JWT_SECRET` for you.
+
+To set it up by hand instead: New → Web Service → connect this GitHub repo, then:
 
 | Setting | Value |
 |---|---|
