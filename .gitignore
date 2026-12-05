@@ -1,0 +1,4 @@
+.env
+/inventory-management-system
+*.test
+*.out
