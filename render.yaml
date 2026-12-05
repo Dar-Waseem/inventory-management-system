@@ -5,7 +5,7 @@ services:
     name: inventory-api
     runtime: go
     plan: free
-    region: singapore
+    region: ohio # same region as the Neon database (AWS US East 2)
     buildCommand: go build -o app .
     startCommand: ./app
     healthCheckPath: /health
