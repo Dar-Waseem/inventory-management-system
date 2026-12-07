@@ -56,3 +56,10 @@ func (h CategoryHandler) Create(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusCreated, category)
 }
+
+// DELETE /categories/{id}
+//
+// Refused with 409 while a product is still in the category.
+func (h CategoryHandler) Delete(w http.ResponseWriter, r *http.Request) {
+	deleteUnlessUsed(w, r, h.DB, "category", "category_id", &models.Category{})
+}

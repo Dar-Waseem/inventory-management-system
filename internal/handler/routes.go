@@ -81,12 +81,14 @@ func NewRouter(db *gorm.DB, tokens *auth.Tokens, opts Options) http.Handler {
 		r.Route("/categories", func(r chi.Router) {
 			r.Get("/", categories.List)
 			r.Post("/", categories.Create)
+			r.Delete("/{id}", categories.Delete)
 		})
 
 		suppliers := SupplierHandler{DB: db}
 		r.Route("/suppliers", func(r chi.Router) {
 			r.Get("/", suppliers.List)
 			r.Post("/", suppliers.Create)
+			r.Delete("/{id}", suppliers.Delete)
 		})
 	})
 

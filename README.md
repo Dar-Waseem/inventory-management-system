@@ -66,7 +66,9 @@ Without a valid token, protected endpoints return `401`. When the token expires,
 | 🔒 | GET | `/stock/low` | Products below their minimum, and how many to restock |
 | 🔒 | GET | `/inventory/summary` | Product count, total units, inventory value, units in and out |
 | 🔒 | GET / POST | `/categories` | List or create categories |
+| 🔒 | DELETE | `/categories/{id}` | Delete a category. Refused with 409 while a product is still in it |
 | 🔒 | GET / POST | `/suppliers` | List or create suppliers |
+| 🔒 | DELETE | `/suppliers/{id}` | Delete a supplier. Refused with 409 while a product still has it |
 | 🔓 | GET | `/health` | Returns `{"status":"ok"}` |
 
 Errors always look like `{"error": "message"}`.

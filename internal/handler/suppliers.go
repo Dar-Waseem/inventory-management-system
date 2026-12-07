@@ -57,6 +57,13 @@ func (h SupplierHandler) Create(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, supplier)
 }
 
+// DELETE /suppliers/{id}
+//
+// Refused with 409 while a product still has this supplier.
+func (h SupplierHandler) Delete(w http.ResponseWriter, r *http.Request) {
+	deleteUnlessUsed(w, r, h.DB, "supplier", "supplier_id", &models.Supplier{})
+}
+
 func validEmail(s string) bool {
 	addr, err := mail.ParseAddress(s)
 	return err == nil && addr.Address == s && len(s) <= 200
