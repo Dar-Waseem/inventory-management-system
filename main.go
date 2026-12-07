@@ -53,7 +53,7 @@ func main() {
 		billReader = bills.NewClaudeReader(os.Getenv("ANTHROPIC_API_KEY"), getenv("BILL_MODEL", "claude-opus-5-5"))
 		log.Println("bill scanning: Claude")
 	case os.Getenv("GEMINI_API_KEY") != "":
-		billReader = bills.NewGeminiReader(os.Getenv("GEMINI_API_KEY"), getenv("BILL_MODEL", "gemini-2.5-flash"))
+		billReader = bills.NewGeminiReader(os.Getenv("GEMINI_API_KEY"), getenv("BILL_MODEL", "gemini-3.5-flash-lite"))
 		log.Println("bill scanning: Gemini")
 	default:
 		log.Println("no ANTHROPIC_API_KEY or GEMINI_API_KEY: bill scanning is off")
