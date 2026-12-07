@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"inventory-management-system/internal/auth"
+	"inventory-management-system/internal/bills"
 	"inventory-management-system/internal/database"
 	"inventory-management-system/internal/handler"
 
@@ -43,6 +44,21 @@ func main() {
 	// allowed by default. In production, set this to your frontend's URL.
 	origins := splitList(getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000"))
 
+	// Bill scanning reads uploaded bills with an AI model: Claude if
+	// ANTHROPIC_API_KEY is set, otherwise Gemini (free tier) if GEMINI_API_KEY
+	// is set. Without either, the rest of the API works and /bills/scan answers 503.
+	var billReader bills.Reader
+	switch {
+	case os.Getenv("ANTHROPIC_API_KEY") != "":
+		billReader = bills.NewClaudeReader(os.Getenv("ANTHROPIC_API_KEY"), getenv("BILL_MODEL", "claude-opus-5-5"))
+		log.Println("bill scanning: Claude")
+	case os.Getenv("GEMINI_API_KEY") != "":
+		billReader = bills.NewGeminiReader(os.Getenv("GEMINI_API_KEY"), getenv("BILL_MODEL", "gemini-2.5-flash"))
+		log.Println("bill scanning: Gemini")
+	default:
+		log.Println("no ANTHROPIC_API_KEY or GEMINI_API_KEY: bill scanning is off")
+	}
+
 	db, err := database.Connect(dsn)
 	if err != nil {
 		log.Fatalf("cannot connect to database: %v", err)
@@ -57,6 +73,7 @@ func main() {
 		Handler: handler.NewRouter(db, tokens, handler.Options{
 			AllowedOrigins:    origins,
 			AllowRegistration: allowRegistration,
+			BillReader:        billReader,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
 	}

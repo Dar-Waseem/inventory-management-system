@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"inventory-management-system/internal/auth"
+	"inventory-management-system/internal/bills"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -19,6 +20,8 @@ type Options struct {
 	// AllowRegistration lets anyone create an account. Turn it off in
 	// production once your own accounts exist.
 	AllowRegistration bool
+	// BillReader reads uploaded bills. Nil turns bill scanning off.
+	BillReader bills.Reader
 }
 
 // NewRouter wires every endpoint to its handler.
@@ -76,6 +79,10 @@ func NewRouter(db *gorm.DB, tokens *auth.Tokens, opts Options) http.Handler {
 			r.Get("/low", stock.Low)
 		})
 		r.Get("/inventory/summary", stock.Summary)
+
+		billHandler := BillHandler{DB: db, Reader: opts.BillReader}
+		r.Post("/bills/scan", billHandler.Scan)
+		r.Post("/bills/import", billHandler.Import)
 
 		categories := CategoryHandler{DB: db}
 		r.Route("/categories", func(r chi.Router) {

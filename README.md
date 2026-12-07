@@ -69,6 +69,8 @@ Without a valid token, protected endpoints return `401`. When the token expires,
 | 🔒 | DELETE | `/categories/{id}` | Delete a category. Refused with 409 while a product is still in it |
 | 🔒 | GET / POST | `/suppliers` | List or create suppliers |
 | 🔒 | DELETE | `/suppliers/{id}` | Delete a supplier. Refused with 409 while a product still has it |
+| 🔒 | POST | `/bills/scan` | Read a bill (multipart field `file`: JPEG, PNG, WebP, GIF or PDF, up to 10 MB) with AI (Gemini, free, or Claude). Returns its lines matched to existing products by SKU, then name. Saves nothing. Needs `GEMINI_API_KEY` or `ANTHROPIC_API_KEY`, otherwise `503` |
+| 🔒 | POST | `/bills/import` | Save reviewed bill lines in one transaction: `{"supplier_id", "note", "items": [{"product_id", "quantity"} or {"name", "sku", "price", "category_id", "quantity"}]}`. Existing products are restocked, new ones created |
 | 🔓 | GET | `/health` | Returns `{"status":"ok"}` |
 
 Errors always look like `{"error": "message"}`.

@@ -21,6 +21,13 @@ services:
       # the local Vite dev server and the deployed frontend.
       - key: CORS_ALLOWED_ORIGINS
         value: http://localhost:5173,https://inventory-frontend-falv.onrender.com
+      # Reading uploaded bills (POST /bills/scan) needs one of these keys.
+      # GEMINI_API_KEY is free (aistudio.google.com). If both are set, Claude
+      # is used. Leave both empty to keep bill scanning off.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
       # Closed after the first account was created. Set to "true", push,
       # register, then set back to "false" to add another user.
       - key: ALLOW_REGISTRATION
